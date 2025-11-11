@@ -1,0 +1,60 @@
+/* ===== MODO CELULAR - mobile_controls.css ===== */
+/* Semitransparent buttons en esquinas superiores - no reemplaza estilos existentes */
+.mobile-controls {
+  position: fixed;
+  top: 10px;
+  left: 0;
+  width: 100%;
+  display: none; /* Oculto en PC */
+  justify-content: space-between;
+  padding: 0 12px;
+  pointer-events: none; /* Deja que el canvas siga funcionando cuando sea necesario */
+  z-index: 9999;
+}
+
+.mobile-controls .left-group,
+.mobile-controls .right-group {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  pointer-events: all;
+}
+
+.control-btn {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  color: white;
+  font-size: 1.6rem;
+  border-radius: 12px;
+  width: 62px;
+  height: 62px;
+  display: inline-grid;
+  place-items: center;
+  pointer-events: all;
+  backdrop-filter: blur(6px);
+  transition: transform 0.12s ease, background 0.12s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+  user-select: none;
+}
+
+.control-btn:active {
+  transform: scale(0.96);
+  background: rgba(255,255,255,0.34);
+}
+
+/* Ajustes para texto/icons dentro del botón */
+.control-btn .label {
+  pointer-events: none;
+  font-size: 1.2rem;
+}
+
+/* Mostrar solo en pantallas táctiles / pequeñas */
+@media (max-width: 900px), (pointer: coarse) {
+  .mobile-controls {
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* Si ya tienes un canvas a pantalla completa, no cambiará su tamaño aquí.
+   Si quieres forzar que el canvas ocupe la pantalla, avísame y lo implemento. */
